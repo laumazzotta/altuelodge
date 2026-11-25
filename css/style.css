@@ -155,7 +155,18 @@ p { line-height: 1.7; margin: 0 0 1em; color: var(--text-muted); }
 }
 .btn-lg { padding: 16px 34px; font-size: 1rem; }
 .btn-cta { padding: 11px 22px; font-size: 0.85rem; }
-.btn-whatsapp { width: 100%; margin-top: 6px; }
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+}
+.form-actions .btn {
+  flex: 1 1 210px;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+.form-actions .btn:disabled { opacity: 0.6; cursor: wait; transform: none; }
 
 /* ---------- Header / Nav ---------- */
 .site-header {
@@ -996,6 +1007,14 @@ p { line-height: 1.7; margin: 0 0 1em; color: var(--text-muted); }
   text-align: center;
   margin: 10px 0 0;
 }
+.form-status {
+  font-size: 0.88rem;
+  color: var(--forest-700);
+  text-align: center;
+  margin: 12px 0 0;
+}
+.form-status.is-error { color: #a23b2a; }
+.form-honeypot { display: none; }
 
 .contact-info { display: flex; flex-direction: column; gap: 28px; }
 .info-card {
@@ -1294,6 +1313,8 @@ p { line-height: 1.7; margin: 0 0 1em; color: var(--text-muted); }
   .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 170px; }
   .gallery-item-hero { grid-row: span 1; }
   .contact-form { padding: 28px 22px; }
+  .form-actions { flex-direction: column; }
+  .form-actions .btn { flex: none; width: 100%; }
   .info-card { padding: 26px; }
   .site-footer { padding-top: 56px; }
   .footer-inner { flex-direction: column; gap: 36px; padding-bottom: 40px; }

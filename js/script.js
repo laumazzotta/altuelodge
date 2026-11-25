@@ -220,7 +220,12 @@
         labelMensaje: "Mensaje",
         placeholderMensaje: "Contanos un poco más sobre tu estadía",
         submit: "Enviar por WhatsApp",
-        hint: "Al enviar, se abrirá WhatsApp con tu mensaje ya redactado.",
+        submitEmail: "Enviar por mail",
+        hint: "Por WhatsApp se abrirá la app con tu mensaje ya redactado. Por mail, lo recibimos directamente y te respondemos a tu casilla.",
+        emailRequired: "Para enviar por mail, completá tu email así podemos responderte.",
+        sending: "Enviando…",
+        sent: "¡Gracias! Recibimos tu consulta y te vamos a responder por mail a la brevedad.",
+        sendError: "No pudimos enviar el mensaje. Probá de nuevo o escribinos por WhatsApp.",
         infoTitle: "Escribinos",
         quote: "“El mejor punto de partida para conocer todo lo que hace de Bariloche un lugar único.”"
       },
@@ -458,7 +463,12 @@
         labelMensaje: "Message",
         placeholderMensaje: "Tell us a bit more about your stay",
         submit: "Send via WhatsApp",
-        hint: "When you submit, WhatsApp will open with your message ready to send.",
+        submitEmail: "Send via email",
+        hint: "WhatsApp will open with your message ready to send. By email, we receive it directly and reply to your inbox.",
+        emailRequired: "To send by email, please enter your email address so we can reply.",
+        sending: "Sending…",
+        sent: "Thank you! We received your inquiry and will reply by email shortly.",
+        sendError: "We couldn't send your message. Please try again or contact us via WhatsApp.",
         infoTitle: "Get in touch",
         quote: "“The perfect starting point to discover everything that makes Bariloche a unique place.”"
       },
@@ -1084,10 +1094,69 @@
     touchStartX = null;
   }, { passive: true });
 
-  /* ---------- Formulario de contacto -> WhatsApp ---------- */
+  /* ---------- Formulario de contacto -> WhatsApp o mail (Netlify Forms) ---------- */
   var contactForm = document.getElementById("contactForm");
+  var formStatus = document.getElementById("formStatus");
+  var emailInput = document.getElementById("email");
+  var lastSubmitter = null;
+
+  /* Fallback para navegadores sin e.submitter */
+  contactForm.querySelectorAll('button[type="submit"]').forEach(function (btn) {
+    btn.addEventListener("click", function () { lastSubmitter = btn; });
+  });
+
+  function showFormStatus(key, isError) {
+    formStatus.textContent = t("contact." + key, currentLang) || "";
+    formStatus.classList.toggle("is-error", !!isError);
+    formStatus.hidden = false;
+  }
+
+  emailInput.addEventListener("input", function () { emailInput.setCustomValidity(""); });
+
+  function sendByEmail(submitBtn) {
+    /* Para responder por mail necesitamos la casilla del huésped */
+    if (!emailInput.value.trim()) {
+      emailInput.setCustomValidity(t("contact.emailRequired", currentLang) || "");
+      emailInput.reportValidity();
+      return;
+    }
+
+    var data = new FormData(contactForm);
+    data.delete("canal");
+    data.set("subject", "Nueva consulta de " + data.get("nombre") + " — altuelodge.com");
+    data.set("idioma", currentLang);
+
+    submitBtn.disabled = true;
+    showFormStatus("sending", false);
+
+    fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(data).toString()
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        contactForm.reset();
+        showFormStatus("sent", false);
+      })
+      .catch(function () {
+        showFormStatus("sendError", true);
+      })
+      .then(function () {
+        submitBtn.disabled = false;
+      });
+  }
+
   contactForm.addEventListener("submit", function (e) {
     e.preventDefault();
+
+    var submitter = e.submitter || lastSubmitter;
+    lastSubmitter = null;
+    if (submitter && submitter.value === "email") {
+      sendByEmail(submitter);
+      return;
+    }
+    formStatus.hidden = true;
 
     var nombre = document.getElementById("nombre").value.trim();
     var email = document.getElementById("email").value.trim();

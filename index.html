@@ -624,7 +624,11 @@
       </div>
 
       <div class="contact-grid">
-        <form class="contact-form reveal" id="contactForm">
+        <form class="contact-form reveal" id="contactForm" name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="contacto">
+          <input type="hidden" name="subject" value="Nueva consulta desde altuelodge.com">
+          <input type="hidden" name="idioma" value="es">
+          <p class="form-honeypot" hidden><label>No completar: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
           <fieldset class="form-apt-choice">
             <legend data-i18n="contact.aptLegend">¿Qué departamento te interesa?</legend>
             <div class="form-apt-options">
@@ -649,10 +653,16 @@
             <label for="mensaje" data-i18n="contact.labelMensaje">Mensaje</label>
             <textarea id="mensaje" name="mensaje" rows="4" required placeholder="Contanos un poco más sobre tu estadía" data-i18n-attr-placeholder="contact.placeholderMensaje"></textarea>
           </div>
-          <button type="submit" class="btn btn-primary btn-lg btn-whatsapp">
-            <svg class="icon-line wa-icon" aria-hidden="true"><use href="#icon-phone"></use></svg> <span data-i18n="contact.submit">Enviar por WhatsApp</span>
-          </button>
-          <p class="form-hint" data-i18n="contact.hint">Al enviar, se abrirá WhatsApp con tu mensaje ya redactado.</p>
+          <div class="form-actions">
+            <button type="submit" name="canal" value="whatsapp" class="btn btn-primary btn-lg btn-whatsapp">
+              <svg class="icon-line wa-icon" aria-hidden="true"><use href="#icon-phone"></use></svg> <span data-i18n="contact.submit">Enviar por WhatsApp</span>
+            </button>
+            <button type="submit" name="canal" value="email" class="btn btn-outline btn-lg btn-email">
+              <svg class="icon-line wa-icon" aria-hidden="true"><use href="#icon-mail"></use></svg> <span data-i18n="contact.submitEmail">Enviar por mail</span>
+            </button>
+          </div>
+          <p class="form-hint" data-i18n="contact.hint">Por WhatsApp se abrirá la app con tu mensaje ya redactado. Por mail, lo recibimos directamente y te respondemos a tu casilla.</p>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite" hidden></p>
         </form>
 
         <div class="contact-info reveal">
