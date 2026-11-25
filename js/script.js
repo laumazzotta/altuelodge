@@ -19,7 +19,7 @@
         lugares: "Lugares de Interés",
         contacto: "Contacto"
       },
-      cta: { reserve: "Reservá ahora" },
+      cta: { reserve: "Reservá ahora", whatsappAria: "Escribinos por WhatsApp" },
       navToggle: { aria: "Abrir menú" },
       hero: {
         alt1: "Doble arcoíris sobre el bosque y el lago, visto desde el balcón",
@@ -261,7 +261,7 @@
         lugares: "Places of Interest",
         contacto: "Contact"
       },
-      cta: { reserve: "Book now" },
+      cta: { reserve: "Book now", whatsappAria: "Message us on WhatsApp" },
       navToggle: { aria: "Open menu" },
       hero: {
         alt1: "Double rainbow over the forest and the lake, seen from the balcony",
