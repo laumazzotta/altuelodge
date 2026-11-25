@@ -83,11 +83,18 @@
         <li><a href="#nosotros" class="nav-link" data-i18n="nav.nosotros">Nosotros</a></li>
         <li><a href="#lugares" class="nav-link" data-i18n="nav.lugares">Lugares de Interés</a></li>
         <li><a href="#contacto" class="nav-link" data-i18n="nav.contacto">Contacto</a></li>
+        <!-- Selector de idioma dentro del menú desplegable (solo mobile) -->
+        <li class="nav-lang">
+          <div class="lang-switch" role="group" aria-label="Seleccionar idioma / Select language">
+            <button type="button" class="lang-btn" data-lang="es">ES</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
+        </li>
       </ul>
     </nav>
 
     <div class="header-actions">
-      <div class="lang-switch" role="group" aria-label="Seleccionar idioma / Select language">
+      <div class="lang-switch lang-switch--header" role="group" aria-label="Seleccionar idioma / Select language">
         <button type="button" class="lang-btn" data-lang="es" id="langEs">ES</button>
         <button type="button" class="lang-btn" data-lang="en" id="langEn">EN</button>
       </div>

@@ -256,6 +256,7 @@ p { line-height: 1.7; margin: 0 0 1em; color: var(--text-muted); }
   transition: color var(--transition);
 }
 .logo-text {
+  white-space: nowrap;
   font-family: var(--font-logo);
   font-size: 1.5rem;
   font-weight: 400;
@@ -323,6 +324,7 @@ p { line-height: 1.7; margin: 0 0 1em; color: var(--text-muted); }
 .site-header.scrolled .lang-switch { border-color: rgba(35, 41, 31, 0.2); }
 .site-header.scrolled .lang-btn { color: var(--text-dark); }
 .site-header.scrolled .lang-btn.is-active { background: var(--forest-800); color: var(--beige-100); }
+.nav-lang { display: none; }
 
 .nav-toggle {
   display: none;
@@ -1322,7 +1324,7 @@ p { line-height: 1.7; margin: 0 0 1em; color: var(--text-muted); }
     overflow: hidden;
     transition: max-height var(--transition);
   }
-  .main-nav.open { max-height: 420px; }
+  .main-nav.open { max-height: 480px; }
   .main-nav ul {
     flex-direction: column;
     padding: 10px 32px 26px;
@@ -1335,6 +1337,12 @@ p { line-height: 1.7; margin: 0 0 1em; color: var(--text-muted); }
     border-bottom: 1px solid var(--beige-300);
   }
   .nav-toggle { display: flex; }
+  /* El selector de idioma pasa al menú desplegable para liberar espacio en el header */
+  .lang-switch--header { display: none; }
+  .nav-lang { display: block; padding-top: 18px; }
+  .nav-lang .lang-switch { display: inline-flex; border-color: rgba(35, 41, 31, 0.2); }
+  .nav-lang .lang-btn { color: var(--text-dark); padding: 6px 16px; font-size: 0.8rem; }
+  .nav-lang .lang-btn.is-active { background: var(--forest-800); color: var(--beige-100); }
   .site-header.scrolled { height: 68px; }
   .main-nav { top: 68px; }
 }
