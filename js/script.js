@@ -643,8 +643,13 @@
       function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
+            // Si el elemento pertenece a un grupo (data-reveal-group), se revelan todos juntos
+            var group = entry.target.closest("[data-reveal-group]");
+            var targets = group ? group.querySelectorAll(".reveal") : [entry.target];
+            Array.prototype.forEach.call(targets, function (el) {
+              el.classList.add("visible");
+              observer.unobserve(el);
+            });
           }
         });
       },

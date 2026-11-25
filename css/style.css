@@ -850,7 +850,7 @@ p { line-height: 1.7; margin: 0 0 1em; color: var(--text-muted); }
   height: 100%;
   object-fit: cover;
   filter: saturate(0.68) contrast(0.94) brightness(0.97) sepia(0.1);
-  transition: transform 0.8s var(--transition), filter 0.3s ease;
+  transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1), filter 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 .season-image::after {
   content: "";
