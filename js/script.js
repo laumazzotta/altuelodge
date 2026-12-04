@@ -19,7 +19,7 @@
         lugares: "Lugares de Interés",
         contacto: "Contacto"
       },
-      cta: { reserve: "Reservá ahora" },
+      cta: { reserve: "Reservá ahora", whatsappAria: "Escribinos por WhatsApp" },
       navToggle: { aria: "Abrir menú" },
       hero: {
         alt1: "Doble arcoíris sobre el bosque y el lago, visto desde el balcón",
@@ -33,7 +33,7 @@
       },
       apts: {
         eyebrow: "Los Departamentos",
-        title: "Tu refugio<br>en la Patagonia",
+        title: "Tu lugar<br>en la Patagonia",
         lead: "En pleno Cerro Campanario, a metros de una de las vistas más elogiadas del mundo, Altué Lodge es el alojamiento ideal para tus vacaciones en Bariloche. Rodeado por bosque nativo, y con imponentes vistas a la Laguna El Trébol y a la Cordillera, es el lugar donde el único ruido es el viento entre los árboles.",
         lead2: "Disponemos de dos departamentos con entrada independiente, conectados por escaleras. Elegí el que mejor se adapte a tu viaje, o reservá los dos para venir en grupo.",
         cta: "Ver departamento",
@@ -68,7 +68,8 @@
         cta: "Consultar por el Depto. Ciprés",
         imgAlt1: "Sala de estar del Depto. Ciprés, con sillones, balcón privado y acceso al dormitorio",
         imgAlt2: "Cocina completa del Depto. Ciprés, con mesada de mármol",
-        imgAlt3: "Dormitorio principal del Depto. Ciprés, con ventana al bosque"
+        imgAlt3: "Dormitorio principal del Depto. Ciprés, con ventana al bosque",
+        imgAlt4: "Deck del Depto. Ciprés al atardecer, con vista al bosque y a la cordillera nevada"
       },
       lenga: {
         eyebrow: "Depto. Lenga",
@@ -143,7 +144,12 @@
         alt21: "Arquitectura contemporánea con vista a la cordillera",
         alt22: "Diseño de líneas puras integrado al paisaje",
         alt23: "Luna llena sobre la cordillera nevada, con niebla en el valle",
-        alt25: "Ingreso principal"
+        alt25: "Ingreso principal",
+        alt26: "Mesa de madera con bancos de troncos en el bosque",
+        alt27: "Sendero entre el bosque con notros en flor",
+        alt28: "Sendero bajo un arco de árboles nativos",
+        alt29: "Sendero de chips de madera entre los árboles",
+        alt30: "Deck del Depto. Ciprés al atardecer, con vista al bosque y a la cordillera nevada"
       },
       location: {
         eyebrow: "Cómo llegar",
@@ -214,7 +220,12 @@
         labelMensaje: "Mensaje",
         placeholderMensaje: "Contanos un poco más sobre tu estadía",
         submit: "Enviar por WhatsApp",
-        hint: "Al enviar, se abrirá WhatsApp con tu mensaje ya redactado.",
+        submitEmail: "Enviar por mail",
+        hint: "Por WhatsApp se abrirá la app con tu mensaje ya redactado. Por mail, lo recibimos directamente y te respondemos a tu casilla.",
+        emailRequired: "Para enviar por mail, completá tu email así podemos responderte.",
+        sending: "Enviando…",
+        sent: "¡Gracias! Recibimos tu consulta y te vamos a responder por mail a la brevedad.",
+        sendError: "No pudimos enviar el mensaje. Probá de nuevo o escribinos por WhatsApp.",
         infoTitle: "Escribinos",
         quote: "“El mejor punto de partida para conocer todo lo que hace de Bariloche un lugar único.”"
       },
@@ -250,7 +261,7 @@
         lugares: "Places of Interest",
         contacto: "Contact"
       },
-      cta: { reserve: "Book now" },
+      cta: { reserve: "Book now", whatsappAria: "Message us on WhatsApp" },
       navToggle: { aria: "Open menu" },
       hero: {
         alt1: "Double rainbow over the forest and the lake, seen from the balcony",
@@ -300,7 +311,8 @@
         cta: "Ask about the Ciprés Apartment",
         imgAlt1: "Living room of the Ciprés Apartment, with armchairs, a private balcony and access to the bedroom",
         imgAlt2: "Full kitchen of the Ciprés Apartment, with a marble countertop",
-        imgAlt3: "Main bedroom of the Ciprés Apartment, with a window onto the forest"
+        imgAlt3: "Main bedroom of the Ciprés Apartment, with a window onto the forest",
+        imgAlt4: "Deck of the Ciprés Apartment at sunset, with views of the forest and the snow-capped mountains"
       },
       lenga: {
         eyebrow: "Lenga Apartment",
@@ -375,7 +387,12 @@
         alt21: "Contemporary architecture with mountain range views",
         alt22: "Clean-lined design integrated into the landscape",
         alt23: "Full moon over the snow-covered mountains, with mist in the valley",
-        alt25: "Main entrance in stone and native wood"
+        alt25: "Main entrance in stone and native wood",
+        alt26: "Wooden table with log benches in the forest",
+        alt27: "Forest trail with flowering notro trees",
+        alt28: "Trail under an arch of native trees",
+        alt29: "Wood-chip trail among the trees",
+        alt30: "Ciprés apartment deck at sunset, overlooking the forest and the snow-capped mountains"
       },
       location: {
         eyebrow: "How to get there",
@@ -446,7 +463,12 @@
         labelMensaje: "Message",
         placeholderMensaje: "Tell us a bit more about your stay",
         submit: "Send via WhatsApp",
-        hint: "When you submit, WhatsApp will open with your message ready to send.",
+        submitEmail: "Send via email",
+        hint: "WhatsApp will open with your message ready to send. By email, we receive it directly and reply to your inbox.",
+        emailRequired: "To send by email, please enter your email address so we can reply.",
+        sending: "Sending…",
+        sent: "Thank you! We received your inquiry and will reply by email shortly.",
+        sendError: "We couldn't send your message. Please try again or contact us via WhatsApp.",
         infoTitle: "Get in touch",
         quote: "“The perfect starting point to discover everything that makes Bariloche a unique place.”"
       },
@@ -631,8 +653,13 @@
       function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
+            // Si el elemento pertenece a un grupo (data-reveal-group), se revelan todos juntos
+            var group = entry.target.closest("[data-reveal-group]");
+            var targets = group ? group.querySelectorAll(".reveal") : [entry.target];
+            Array.prototype.forEach.call(targets, function (el) {
+              el.classList.add("visible");
+              observer.unobserve(el);
+            });
           }
         });
       },
@@ -658,7 +685,8 @@
       { src: "img/interior-bano-secundario-ducha.jpg", es: "Baño completo", en: "Full bathroom" },
       { src: "img/interior-bano-secundario-tocador.jpg", es: "Baño completo", en: "Full bathroom" },
       { src: "img/interior-cocina-pasillo.jpg", es: "Cocina completa", en: "Full kitchen" },
-      { src: "img/interior-comedor-mesa.jpg", es: "Mesa de comedor con vista al bosque", en: "Dining table with forest views" }
+      { src: "img/interior-comedor-mesa.jpg", es: "Mesa de comedor con vista al bosque", en: "Dining table with forest views" },
+      { src: "img/cipres-deck-atardecer.jpg", es: "Deck al atardecer con vista a la cordillera", en: "Deck at sunset with mountain views" }
     ],
     lenga: [
       { src: "img/lenga-deck.jpg", es: "Deck con baranda de vidrio y vista a los cerros nevados", en: "Deck with a glass railing and views of the snow-capped mountains" },
@@ -686,7 +714,11 @@
       { src: "img/exterior-02.jpg", es: "Arquitectura contemporánea con vista a la cordillera", en: "Contemporary architecture with mountain range views" },
       { src: "img/exterior-04.jpg", es: "Diseño integrado al paisaje", en: "Design integrated into the landscape" },
       { src: "img/ext-luna.jpg", es: "Luna llena sobre la cordillera nevada", en: "Full moon over the snow-covered mountains" },
-      { src: "img/exterior-03.jpg", es: "Ingreso principal en piedra y madera nativa", en: "Main entrance in stone and native wood" }
+      { src: "img/exterior-03.jpg", es: "Ingreso principal en piedra y madera nativa", en: "Main entrance in stone and native wood" },
+      { src: "img/ext-mesa-bosque.jpg", es: "Mesa de madera en el bosque", en: "Wooden table in the forest" },
+      { src: "img/ext-sendero-notro.jpg", es: "Sendero con notros en flor", en: "Trail with flowering notro trees" },
+      { src: "img/ext-sendero-arco.jpg", es: "Sendero bajo un arco de árboles nativos", en: "Trail under an arch of native trees" },
+      { src: "img/ext-sendero-bosque.jpg", es: "Sendero entre los árboles", en: "Trail among the trees" }
     ],
     mapa: [
       { src: mapLightboxSrc, es: "Mapa del barrio con la ubicación aproximada de Altué Lodge", en: "Neighborhood map with Altué Lodge's approximate location" }
@@ -896,6 +928,52 @@
     if (e.touches.length === 0) isPanning = false;
   }, { passive: true });
 
+  /* Las fotos grandes se sirven en WebP (mismo aspecto, ~la mitad de peso);
+     si el navegador no puede mostrarla, se vuelve al JPG original. */
+  function fullSrc(item) {
+    if (typeof item.src === "function") return item.src();
+    return item.src.replace(/\.jpe?g$/i, ".webp");
+  }
+
+  lightboxImg.addEventListener("error", function () {
+    var item = currentItems()[currentIndex];
+    if (item && typeof item.src === "string" && lightboxImg.src.slice(-5) === ".webp") {
+      lightboxImg.src = item.src;
+    }
+  });
+
+  /* Precarga en segundo plano, para que la foto ya esté lista al abrirla */
+  var preloaded = {};
+  function preloadSrc(src) {
+    if (preloaded[src]) return;
+    preloaded[src] = true;
+    var img = new Image();
+    img.decoding = "async";
+    img.src = src;
+  }
+  function preloadItem(group, index) {
+    var items = GALLERY_GROUPS[group] || [];
+    var item = items[index];
+    if (item && typeof item.src === "string") preloadSrc(fullSrc(item));
+  }
+  /* Precarga la siguiente y la anterior a la que se está viendo */
+  function preloadNeighbors() {
+    var items = currentItems();
+    var n = items.length;
+    var seqPos = chainGroups ? GROUP_SEQUENCE.indexOf(currentGroup) : -1;
+    [1, -1, 2].forEach(function (d) {
+      var i = currentIndex + d;
+      if (seqPos !== -1 && i >= n) {
+        preloadItem(GROUP_SEQUENCE[(seqPos + 1) % GROUP_SEQUENCE.length], i - n);
+      } else if (seqPos !== -1 && i < 0) {
+        var prevGroup = GROUP_SEQUENCE[(seqPos - 1 + GROUP_SEQUENCE.length) % GROUP_SEQUENCE.length];
+        preloadItem(prevGroup, GALLERY_GROUPS[prevGroup].length + i);
+      } else {
+        preloadItem(currentGroup, (i + n) % n);
+      }
+    });
+  }
+
   /* Muestra una foto del grupo abierto */
   function showImage(index) {
     var items = currentItems();
@@ -904,7 +982,8 @@
     var item = items[currentIndex];
     var description = item[currentLang] || item.es;
     var label = GROUP_LABELS[currentGroup];
-    lightboxImg.src = typeof item.src === "function" ? item.src() : item.src;
+    lightboxImg.src = fullSrc(item);
+    preloadNeighbors();
     lightboxImg.alt = description;
     lightboxCaption.textContent = label ? (label[currentLang] || label.es) : description;
     var single = items.length < 2 && !chainGroups;
@@ -952,6 +1031,14 @@
   }
 
   galleryItems.forEach(function (item) {
+    /* Al pasar el mouse (o apoyar el dedo) ya empieza a bajar la foto grande */
+    function warm() {
+      var panel = item.closest("[data-group]");
+      if (panel) preloadItem(panel.getAttribute("data-group"), parseInt(item.getAttribute("data-index"), 10));
+    }
+    item.addEventListener("pointerenter", warm);
+    item.addEventListener("touchstart", warm, { passive: true });
+    item.addEventListener("focus", warm);
     item.addEventListener("click", function () {
       var panel = item.closest("[data-group]");
       if (!panel) return;
@@ -1007,10 +1094,69 @@
     touchStartX = null;
   }, { passive: true });
 
-  /* ---------- Formulario de contacto -> WhatsApp ---------- */
+  /* ---------- Formulario de contacto -> WhatsApp o mail (Netlify Forms) ---------- */
   var contactForm = document.getElementById("contactForm");
+  var formStatus = document.getElementById("formStatus");
+  var emailInput = document.getElementById("email");
+  var lastSubmitter = null;
+
+  /* Fallback para navegadores sin e.submitter */
+  contactForm.querySelectorAll('button[type="submit"]').forEach(function (btn) {
+    btn.addEventListener("click", function () { lastSubmitter = btn; });
+  });
+
+  function showFormStatus(key, isError) {
+    formStatus.textContent = t("contact." + key, currentLang) || "";
+    formStatus.classList.toggle("is-error", !!isError);
+    formStatus.hidden = false;
+  }
+
+  emailInput.addEventListener("input", function () { emailInput.setCustomValidity(""); });
+
+  function sendByEmail(submitBtn) {
+    /* Para responder por mail necesitamos la casilla del huésped */
+    if (!emailInput.value.trim()) {
+      emailInput.setCustomValidity(t("contact.emailRequired", currentLang) || "");
+      emailInput.reportValidity();
+      return;
+    }
+
+    var data = new FormData(contactForm);
+    data.delete("canal");
+    data.set("subject", "Nueva consulta de " + data.get("nombre") + " — altuelodge.com");
+    data.set("idioma", currentLang);
+
+    submitBtn.disabled = true;
+    showFormStatus("sending", false);
+
+    fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(data).toString()
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        contactForm.reset();
+        showFormStatus("sent", false);
+      })
+      .catch(function () {
+        showFormStatus("sendError", true);
+      })
+      .then(function () {
+        submitBtn.disabled = false;
+      });
+  }
+
   contactForm.addEventListener("submit", function (e) {
     e.preventDefault();
+
+    var submitter = e.submitter || lastSubmitter;
+    lastSubmitter = null;
+    if (submitter && submitter.value === "email") {
+      sendByEmail(submitter);
+      return;
+    }
+    formStatus.hidden = true;
 
     var nombre = document.getElementById("nombre").value.trim();
     var email = document.getElementById("email").value.trim();
